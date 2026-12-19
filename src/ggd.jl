@@ -7,7 +7,7 @@
 #  (`edge_profiles.ggd[...]`) on that grid.
 #
 #  Conventions (IMAS GGD, see edge_profiles DD):
-#    space.coordinates_type      = [1, 2]  (R, Z)
+#    space.coordinates_type[:].index = [1, 2]  (R, Z)
 #    objects_per_dimension[1]    = nodes   (object.geometry = [R, Z])
 #    objects_per_dimension[2]    = edges   (left empty)
 #    objects_per_dimension[3]    = 2D cells/faces (object.nodes = 4 corners)
@@ -58,7 +58,10 @@ function build_edge_profiles_ggd!(
     sp = g.space[1]
     sp.identifier.name = "primary_standard"
     sp.identifier.index = 1
-    sp.coordinates_type = [1, 2]   # R, Z
+    # R, Z (coordinate identifiers: an array of structures in IMAS Data Dictionary 4)
+    resize!(sp.coordinates_type, 2)
+    sp.coordinates_type[1].index = 1
+    sp.coordinates_type[2].index = 2
     sp.geometry_type.index = 0     # standard
 
     resize!(sp.objects_per_dimension, CELLS_DIM)  # [nodes, edges, faces]

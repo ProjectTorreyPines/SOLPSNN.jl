@@ -450,7 +450,7 @@ end
             @test gi == 1
             g = dd.edge_profiles.grid_ggd[1]
             @test g.time == 0.0
-            @test g.space[1].coordinates_type == [1, 2]
+            @test [c.index for c in g.space[1].coordinates_type] == [1, 2]
             faces = g.space[1].objects_per_dimension[3].object
             nodes = g.space[1].objects_per_dimension[1].object
             @test length(faces) == nX * nY
